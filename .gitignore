@@ -1,0 +1,8 @@
+.git
+*.o
+*.lst
+registros
+prueba_identidad
+medicion
+contencion
+salida_registros.txt
