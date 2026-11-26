@@ -1,0 +1,12 @@
+inc al   (0x7F -> 0x80)         rax=0x0000000000000080 CF=0 ZF=0 SF=1 OF=1
+inc al   (0xFF -> 0x00)         rax=0x0000000000000000 CF=0 ZF=1 SF=0 OF=0
+dec bl   (0x00 -> 0xFF)         rbx=0x00000000000000FF CF=0 ZF=0 SF=1 OF=0
+dec cx   (0x0001 -> 0x0000)     rcx=0x1111111111110000 CF=0 ZF=1 SF=0 OF=0
+inc edx  (limpia bits 32-63)    rdx=0x0000000000000042 CF=0 ZF=0 SF=0 OF=0
+inc dx   (respeta bits 16-63)   rdx=0xAAAAAAAA00000042 CF=0 ZF=0 SF=0 OF=0
+dec rsi  (0 -> -1, 64 bits)     rsi=0xFFFFFFFFFFFFFFFF CF=0 ZF=0 SF=1 OF=0
+inc r8   (0x7FFF...F -> min)    r8 =0x8000000000000000 CF=0 ZF=0 SF=1 OF=1
+stc; inc r9 (CF no cambia)      r9 =0x0000000000000000 CF=1 ZF=1 SF=0 OF=0
+add r9,1 (CF si cambia)         r9 =0x0000000000000000 CF=1 ZF=1 SF=0 OF=0
+inc byte [mem] (0xFE -> 0xFF)   mem=0x00000000000000FF CF=0 ZF=0 SF=1 OF=0
+dec qword [mem] (5 -> 4)        mem=0x0000000000000004 CF=0 ZF=0 SF=0 OF=0
